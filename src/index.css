@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: rgba(255, 255, 255, 0.95);
+  --surface-soft: rgba(247, 250, 253, 0.85);
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --surface-glass-soft: rgba(255, 255, 255, 0.65);
+  --surface-muted: rgba(248, 250, 252, 0.72);
+  --border: rgba(148, 163, 184, 0.26);
+  --text: #0f172a;
+  --muted: #475569;
+  --muted-soft: #64748b;
+  --primary: #2563eb;
+  --accent: #0ea5e9;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #7a7676;
+  --surface: rgba(15, 23, 42, 0.90);
+  --surface-soft: rgba(15, 23, 42, 0.72);
+  --surface-glass: rgba(15, 23, 42, 0.60);
+  --surface-glass-soft: rgba(15, 23, 42, 0.50);
+  --surface-muted: rgba(15, 23, 42, 0.55);
+  --border: rgba(148, 163, 184, 0.18);
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --muted-soft: #cbd5e1;
+  --primary: #22d3ee;
+  --accent: #38bdf8;
+}
+
+/* Futuristic dark-theme overrides */
+[data-theme='dark'] body {
+  background: #7a7676;
+}
+
+[data-theme='dark'] .glass-card {
+  background: linear-gradient(180deg, rgba(4, 8, 18, 0.82), rgba(8, 12, 26, 0.55));
+  border: 1px solid rgba(56,189,248,0.14);
+  box-shadow: 0 24px 60px rgba(2,6,23,0.55), 0 0 80px rgba(56,189,248,0.08) inset;
+}
+
+[data-theme='dark'] .glass-soft {
+  background: linear-gradient(180deg, rgba(6, 10, 22, 0.7), rgba(10, 14, 30, 0.5));
+  border: 1px solid rgba(56,189,248,0.10);
+  box-shadow: 0 16px 38px rgba(2,6,23,0.5) inset;
+}
+
+[data-theme='dark'] .btn-cta::before {
+  background: linear-gradient(120deg, rgba(255,255,255,0.03), rgba(56,189,248,0.18), rgba(255,255,255,0.03));
+}
+[data-theme='dark'] .btn-cta {
+  background: rgba(56,189,248,0.12);
+}
+[data-theme='dark'] .btn-cta:hover {
+  background: rgba(56,189,248,0.18);
+}
+
+[data-theme='dark'] .profile-img:hover {
+  transform: scale(1.06) rotate(0.6deg);
+  filter: drop-shadow(0 18px 40px rgba(56,189,248,0.14)) brightness(1.02) saturate(1.1);
+}
+
+/* subtle neon outline for key chips/stats in dark mode */
+[data-theme='dark'] .stat-card {
+  background: rgba(11, 18, 37, 0.9);
+  border: 1px solid rgba(56,189,248,0.12);
+  box-shadow: 0 14px 36px rgba(2,6,23,0.55), 0 0 22px rgba(56,189,248,0.08);
+}
+
+[data-theme='dark'] .btn-cta {
+  border-color: rgba(56,189,248,0.18);
+}
+
+[data-theme='dark'] .btn-cta:hover {
+  box-shadow: 0 0 28px rgba(56,189,248,0.18);
+}
+
+[data-theme='dark'] .image-frame {
+  background: rgba(87, 107, 92, 0.88);
+  border-color: rgba(87, 107, 92, 0.35);
+  box-shadow: 0 20px 46px rgba(2,6,23,0.55), 0 0 20px rgba(87,107,92,0.15);
+}
+
+/* optional animated accent line for a futuristic feel */
+@keyframes neonPulse {
+  0% { box-shadow: 0 0 0px rgba(56,189,248,0.02); }
+  50% { box-shadow: 0 0 22px rgba(56,189,248,0.08); }
+  100% { box-shadow: 0 0 0px rgba(56,189,248,0.02); }
+}
+
+[data-theme='dark'] .card-hover:hover {
+  animation: neonPulse 1.8s ease-in-out;
+  box-shadow: 0 20px 55px rgba(2,8,25,0.35), 0 0 28px rgba(56,189,248,0.1);
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.14), transparent 18%),
+    radial-gradient(circle at 82% 14%, rgba(168, 85, 247, 0.10), transparent 16%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg) 55%, rgba(15, 23, 42, 0.88) 100%);
+  color: var(--text);
+}
+
+.image-frame {
+  background: var(--surface);
+}
+
+.glass-card {
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.24);
+  border-color: rgba(56, 189, 248, 0.35);
+}
+
+.glass-soft {
+  background: var(--surface-glass-soft);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.glass-soft:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(2, 6, 23, 0.2);
+  border-color: rgba(56, 189, 248, 0.28);
+}
+
+/* Premium hero animations */
+@keyframes floatY {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes shine {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.card-hover {
+  transition: transform 420ms cubic-bezier(.2,.9,.2,1), box-shadow 420ms ease;
+}
+.card-hover:hover { transform: translateY(-10px) scale(1.01); }
+
+.stat-card { transition: transform 360ms cubic-bezier(.2,.9,.2,1), box-shadow 360ms ease; }
+.stat-card:hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 10px 30px rgba(2,6,23,0.35); }
+
+.profile-img { transition: transform 550ms cubic-bezier(.2,.9,.2,1), filter 550ms ease; transform-origin: center; }
+.profile-img:hover { transform: scale(1.04) rotate(0.6deg); filter: brightness(1.03) saturate(1.05); }
+
+.btn-cta { position: relative; overflow: hidden; }
+.btn-cta::before {
+  content: '';
+  position: absolute;
+  left: -60%; top: 0; bottom: 0; width: 60%;
+  background: linear-gradient(120deg, rgba(255,255,255,0.06), rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+  transform: skewX(-12deg) translateX(-100%);
+  transition: transform 650ms cubic-bezier(.2,.9,.2,1), opacity 350ms ease;
+  opacity: 0;
+}
+.btn-cta:hover::before { transform: skewX(-12deg) translateX(20%); opacity: 1; }
+
+.chip-tilt { transition: transform 420ms ease, box-shadow 420ms ease; }
+.chip-tilt:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 8px 20px rgba(2,6,23,0.18); }
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 92% 86%, rgba(56, 189, 248, 0.08), transparent 25%),
+    radial-gradient(circle at 12% 72%, rgba(139, 92, 246, 0.08), transparent 24%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+button, a {
+  transition: all 0.2s ease;
+}
+
+button:hover, a:hover {
+  transform: translateY(-1px);
+}
+
+section {
+  scroll-margin-top: 140px;
+}
+
+@media (min-width: 1024px) {
+  section {
+    scroll-margin-top: 112px;
+  }
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.24);
+  color: var(--text);
+}
